@@ -1,6 +1,7 @@
 package com.aamir.modsroot
 
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.Button
@@ -28,31 +29,36 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
+        try {
+            setContentView(R.layout.activity_main)
+            homeScreen = findViewById(R.id.homeScreen)
+            terminalScreen = findViewById(R.id.terminalScreen)
+            terminalView = findViewById(R.id.terminalView)
+            scrollView = findViewById(R.id.scrollView)
+            terminalInput = findViewById(R.id.terminalInput)
+            sendBtn = findViewById(R.id.sendBtn)
 
-        homeScreen = findViewById(R.id.homeScreen)
-        terminalScreen = findViewById(R.id.terminalScreen)
-        terminalView = findViewById(R.id.terminalView)
-        scrollView = findViewById(R.id.scrollView)
-        terminalInput = findViewById(R.id.terminalInput)
-        sendBtn = findViewById(R.id.sendBtn)
+            findViewById<Button>(R.id.startBtn).setOnClickListener {
+                homeScreen.visibility = View.GONE
+                terminalScreen.visibility = View.VISIBLE
+                launchScript()
+            }
 
-        findViewById<Button>(R.id.startBtn).setOnClickListener {
-            homeScreen.visibility = View.GONE
-            terminalScreen.visibility = View.VISIBLE
-            launchScript()
-        }
-
-        sendBtn.setOnClickListener { sendInput() }
-        terminalInput.setOnEditorActionListener { _, actionId, _ ->
-            if (actionId == EditorInfo.IME_ACTION_SEND) { sendInput(); true } else false
+            sendBtn.setOnClickListener { sendInput() }
+            terminalInput.setOnEditorActionListener { _, actionId, _ ->
+                if (actionId == EditorInfo.IME_ACTION_SEND) { sendInput(); true } else false
+            }
+        } catch (e: Exception) {
+            Log.e("AamirMods", "onCreate crash: ${e.message}", e)
         }
     }
 
     private fun append(text: String) {
         runOnUiThread {
-            terminalView.append(text)
-            scrollView.post { scrollView.fullScroll(ScrollView.FOCUS_DOWN) }
+            try {
+                terminalView.append(text)
+                scrollView.post { scrollView.fullScroll(ScrollView.FOCUS_DOWN) }
+            } catch (_: Exception) {}
         }
     }
 
@@ -68,7 +74,7 @@ class MainActivity : AppCompatActivity() {
             append("» Preparing script...\n")
 
             if (!extractScript()) {
-                append("[✗] Failed to extract script.\n")
+                append("[✗] Script extract failed.\n")
                 return@Thread
             }
 
