@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <LinearLayout
+        android:id="@+id/homeScreen"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:gravity="center">
+
+        <ImageView
+            android:layout_width="130dp"
+            android:layout_height="130dp"
+            android:background="@drawable/logo_circle"
+            android:padding="6dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/aamir_logo" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="AAMIR MODS V1"
+            android:textColor="#FF1744"
+            android:fontFamily="monospace"
+            android:textStyle="bold"
+            android:textSize="20sp"
+            android:gravity="center"
+            android:paddingTop="14dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+            android:textColor="#00E5FF"
+            android:fontFamily="monospace"
+            android:textSize="12sp"
+            android:paddingTop="12dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="[👑]  ░░░ SYSTEM ONLINE ░░░  [👑]"
+            android:textColor="#00E5FF"
+            android:fontFamily="monospace"
+            android:textSize="13sp"
+            android:gravity="center"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+            android:textColor="#00E5FF"
+            android:fontFamily="monospace"
+            android:textSize="12sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="⚡ M O D S // R O O T ⚡"
+            android:textColor="#FFD700"
+            android:fontFamily="monospace"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:gravity="center"
+            android:paddingTop="22dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="◢◤ AAMIR MODS V1 ◢◤"
+            android:textColor="#00E5FF"
+            android:fontFamily="monospace"
+            android:textSize="13sp"
+            android:gravity="center"
+            android:paddingTop="4dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingTop="20dp">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="● SECURE LINK"
+                android:textColor="#00FF9C"
+                android:fontFamily="monospace"
+                android:textSize="13sp" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="👑 AAMIR"
+                android:textColor="#FFD700"
+                android:fontFamily="monospace"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/startBtn"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginTop="40dp"
+            android:text="▶  START"
+            android:textColor="#00FF9C"
+            android:textSize="19sp"
+            android:textStyle="bold"
+            android:fontFamily="monospace"
+            android:background="@drawable/btn_green" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/terminalScreen"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="#000000"
+        android:visibility="gone">
+
+        <ScrollView
+            android:id="@+id/scrollView"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:padding="14dp"
+            android:fillViewport="true">
+            <TextView
+                android:id="@+id/terminalView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:textSize="12sp"
+                android:textColor="#E0E0E0" />
+        </ScrollView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="10dp"
+            android:background="#050505">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="➔ "
+                android:textColor="#00E5FF"
+                android:fontFamily="monospace"
+                android:textSize="14sp" />
+            <EditText
+                android:id="@+id/terminalInput"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/edit_terminal"
+                android:fontFamily="monospace"
+                android:textSize="13sp"
+                android:textColor="#00FF9C"
+                android:hint="type here..."
+                android:textColorHint="#555555"
+                android:padding="8dp"
+                android:singleLine="true"
+                android:imeOptions="actionSend"
+                android:inputType="textVisiblePassword" />
+            <Button
+                android:id="@+id/sendBtn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="↵"
+                android:textColor="#00FF9C"
+                android:textStyle="bold"
+                android:background="@drawable/btn_green"
+                android:layout_marginStart="8dp" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>
