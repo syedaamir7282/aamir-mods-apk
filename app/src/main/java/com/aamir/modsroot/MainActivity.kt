@@ -11,6 +11,7 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import java.io.BufferedReader
 import java.io.File
+import java.io.FileOutputStream
 import java.io.InputStreamReader
 import java.io.OutputStreamWriter
 
@@ -64,17 +65,29 @@ class MainActivity : AppCompatActivity() {
 
     private fun launchScript() {
         Thread {
-            if (!File(scriptPath).exists()) {
-                append("\n[✗] Script not found: $scriptPath\n")
-                return@Thread
-            }
-            if (!hasRoot()) {
-                append("\n[✗] Root denied.\n")
-                return@Thread
-            }
-            try { Runtime.getRuntime().exec(arrayOf("su", "-c", "chmod 755 $scriptPath")).waitFor() } catch (_: Exception) {}
+            append("» Preparing script...\n")
 
-            val cmd = arrayOf("su", "-c", "cd /data/local/tmp && script -q -c './AAMIR_MODS.sh' /dev/null")
+            if (!extractScript()) {
+                append("[✗] Failed to extract script.\n")
+                return@Thread
+            }
+
+            if (!hasRoot()) {
+                append("[✗] Root access denied.\n")
+                return@Thread
+            }
+            append("✓ Root granted.\n")
+
+            try {
+                Runtime.getRuntime().exec(arrayOf("su", "-c", "chmod 755 $scriptPath")).waitFor()
+            } catch (_: Exception) {}
+
+            append("» Executing AAMIR_MODS.sh ...\n\n")
+
+            val cmd = arrayOf(
+                "su", "-c",
+                "cd /data/local/tmp && script -q -c './AAMIR_MODS.sh' /dev/null"
+            )
             val pb = ProcessBuilder(*cmd)
             pb.redirectErrorStream(true)
             val p = pb.start()
@@ -95,6 +108,24 @@ class MainActivity : AppCompatActivity() {
             p.waitFor()
             append("\n[✓] Script finished (exit ${p.exitValue()})\n")
         }.start()
+    }
+
+    private fun extractScript(): Boolean {
+        return try {
+            val tmp = File(cacheDir, "AAMIR_MODS.sh")
+            assets.open("AAMIR_MODS.sh").use { input ->
+                FileOutputStream(tmp).use { output ->
+                    input.copyTo(output)
+                }
+            }
+            val cpCmd = "cp ${tmp.absolutePath} $scriptPath && chmod 755 $scriptPath"
+            val p = Runtime.getRuntime().exec(arrayOf("su", "-c", cpCmd))
+            p.waitFor()
+            File(scriptPath).exists()
+        } catch (e: Exception) {
+            append("[extract error: ${e.message}]\n")
+            false
+        }
     }
 
     private fun hasRoot(): Boolean {
